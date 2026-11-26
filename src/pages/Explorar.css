@@ -1,0 +1,127 @@
+
+.explorar {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+  padding: 60px 0;
+}
+
+.explorar__header {
+  margin-bottom: 32px;
+}
+
+.explorar__header h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 12px;
+}
+
+.explorar__header p {
+  color: #777;
+  font-size: 1rem;
+}
+
+.explorar__filtros {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.explorar__filtros input,
+.explorar__filtros select {
+  width: 100%;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid #d8d8d8;
+  border-radius: 10px;
+  background: white;
+  color: #222;
+  font: inherit;
+}
+
+.explorar__filtros input:focus,
+.explorar__filtros select:focus {
+  outline: 2px solid #398b78;
+  outline-offset: 2px;
+}
+
+.explorar__resultados {
+  margin-bottom: 20px;
+}
+
+.explorar__resultados p {
+  color: #777;
+  font-size: 0.95rem;
+}
+
+.explorar__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.explorar__estado {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.explorar__estado--error {
+  color: #b42318;
+}
+
+.explorar__paginacion {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.explorar__paginacion button {
+  padding: 12px 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  font: inherit;
+}
+
+.explorar__paginacion button:hover:not(:disabled) {
+  background: #f1f1f1;
+}
+
+.explorar__paginacion button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+  .explorar__filtros {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .explorar__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .explorar {
+    padding: 36px 0;
+  }
+
+  .explorar__filtros {
+    grid-template-columns: 1fr;
+  }
+
+  .explorar__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .explorar__paginacion {
+    gap: 12px;
+  }
+
+  .explorar__paginacion button {
+    padding: 10px 14px;
+  }
+}

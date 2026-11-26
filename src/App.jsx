@@ -1,17 +1,21 @@
-import CookieConsent from "./components/CookieConsent";
+
 import { useEffect, useState } from "react";
+import { Routes, Route } from "react-router-dom";
+
 import "./App.css";
-
 import { translations } from "./data/translations";
-
 import { apiGet } from "./services/api";
 import { adaptarEvento } from "./services/eventosAdapter";
 
-import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import CategoryList from "./components/CategoryList";
 import EventSection from "./components/EventSection";
+import Footer from "./components/Footer";
+import CookieConsent from "./components/CookieConsent";
+
+import Explorar from "./pages/Explorar";
+import EventoDetalle from "./pages/EventoDetalle";
 
 const preferenciasIniciales = {
   fontSize: "normal",
@@ -24,8 +28,7 @@ const preferenciasIniciales = {
 function App() {
   // Idioma seleccionado
   const [idioma, setIdioma] = useState(() => {
-  const idiomaGuardado = localStorage.getItem("idioma");
-
+    const idiomaGuardado = localStorage.getItem("idioma");
     return idiomaGuardado === "EN" ? "EN" : "ES";
   });
 
@@ -34,15 +37,21 @@ function App() {
   const [cargandoEventos, setCargandoEventos] = useState(true);
   const [errorEventos, setErrorEventos] = useState("");
 
-  // Preferencias de accesibilidad
-  const [preferences, setPreferences] = useState(
-    preferenciasIniciales
-  );
+  // Categorías
   const [categorias, setCategorias] = useState([]);
   const [cargandoCategorias, setCargandoCategorias] = useState(true);
+
+  // Próximos eventos
   const [eventosProximos, setEventosProximos] = useState([]);
   const [cargandoProximos, setCargandoProximos] = useState(true);
   const [errorProximos, setErrorProximos] = useState("");
+
+  // Accesibilidad
+  const [preferences, setPreferences] = useState(
+    preferenciasIniciales
+  );
+
+  // Cookies
   const [cookieSettingsOpen, setCookieSettingsOpen] = useState(false);
 
   // Guardar idioma
@@ -50,7 +59,7 @@ function App() {
     localStorage.setItem("idioma", idioma);
   }, [idioma]);
 
-  // Cargar eventos desde la API
+  // Cargar eventos destacados
   useEffect(() => {
     async function cargarEventos() {
       try {
@@ -58,7 +67,6 @@ function App() {
         setErrorEventos("");
 
         const resultado = await apiGet("/eventos/destacados");
-
         const eventosAdaptados = resultado.datos.map(adaptarEvento);
 
         setEventosDestacados(eventosAdaptados);
@@ -73,46 +81,47 @@ function App() {
     cargarEventos();
   }, []);
 
+  // Cargar categorías
   useEffect(() => {
-  async function cargarCategorias() {
-    try {
-      setCargandoCategorias(true);
+    async function cargarCategorias() {
+      try {
+        setCargandoCategorias(true);
 
-      const resultado = await apiGet("/categorias");
-
-      setCategorias(resultado.datos);
-    } catch (error) {
-      console.error("Error al cargar categorías:", error);
-    } finally {
-      setCargandoCategorias(false);
+        const resultado = await apiGet("/categorias");
+        setCategorias(resultado.datos);
+      } catch (error) {
+        console.error("Error al cargar categorías:", error);
+      } finally {
+        setCargandoCategorias(false);
+      }
     }
-  }
 
-  cargarCategorias();
+    cargarCategorias();
   }, []);
 
+  // Cargar próximos eventos
   useEffect(() => {
-  async function cargarEventosProximos() {
-    try {
-      setCargandoProximos(true);
-      setErrorProximos("");
+    async function cargarEventosProximos() {
+      try {
+        setCargandoProximos(true);
+        setErrorProximos("");
 
-      const resultado = await apiGet(
-        "/eventos?pagina=1&porPagina=4&orden=fecha"
-      );
+        const resultado = await apiGet(
+          "/eventos?pagina=1&porPagina=4&orden=fecha"
+        );
 
-      const eventosAdaptados = resultado.datos.map(adaptarEvento);
+        const eventosAdaptados = resultado.datos.map(adaptarEvento);
 
-      setEventosProximos(eventosAdaptados);
-    } catch (error) {
-      console.error("Error al cargar próximos eventos:", error);
-      setErrorProximos("No fue posible cargar los próximos eventos.");
-    } finally {
-      setCargandoProximos(false);
+        setEventosProximos(eventosAdaptados);
+      } catch (error) {
+        console.error("Error al cargar próximos eventos:", error);
+        setErrorProximos("No fue posible cargar los próximos eventos.");
+      } finally {
+        setCargandoProximos(false);
+      }
     }
-  }
 
-  cargarEventosProximos();
+    cargarEventosProximos();
   }, []);
 
   // Cambiar preferencias de accesibilidad
@@ -149,58 +158,76 @@ function App() {
         setIdioma={setIdioma}
       />
 
-      <main>
-        <Hero idioma={idioma} />
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <main>
+              <Hero idioma={idioma} />
 
-      {cargandoCategorias ? (
-        <p>Cargando categorías...</p>
-      ) : (
-        <CategoryList
-          categorias={categorias}
-          idioma={idioma}
+              {cargandoCategorias ? (
+                <p>Cargando categorías...</p>
+              ) : (
+                <CategoryList
+                  categorias={categorias}
+                  idioma={idioma}
+                />
+              )}
+
+              {cargandoEventos ? (
+                <p>Cargando eventos...</p>
+              ) : errorEventos ? (
+                <p>{errorEventos}</p>
+              ) : (
+                <EventSection
+                  id="destacados"
+                  title={translations[idioma].events.featured}
+                  description={
+                    translations[idioma].events.featuredDescription
+                  }
+                  events={eventosDestacados}
+                  idioma={idioma}
+                />
+              )}
+
+              {cargandoProximos ? (
+                <p>Cargando próximos eventos...</p>
+              ) : errorProximos ? (
+                <p>{errorProximos}</p>
+              ) : (
+                <EventSection
+                  id="proximamente"
+                  title={translations[idioma].events.upcoming}
+                  description={
+                    translations[idioma].events.upcomingDescription
+                  }
+                  events={eventosProximos}
+                  idioma={idioma}
+                />
+              )}
+
+              <Explorar idioma={idioma} />
+            </main>
+          }
         />
-      )}
-        {cargandoEventos ? (
-          <p>Cargando eventos...</p>
-        ) : errorEventos ? (
-          <p>{errorEventos}</p>
-        ) : (
-          <EventSection
-            id="destacados"
-            title={translations[idioma].events.featured}
-            description={translations[idioma].events.featuredDescription}
-            events={eventosDestacados}
-            idioma={idioma}
-          />
-        )}
 
-       
-      {cargandoProximos ? (
-      <p>Cargando próximos eventos...</p>
-    ) : errorProximos ? (
-      <p>{errorProximos}</p>
-    ) : (
-      <EventSection
-        id="proximamente"
-        title={translations[idioma].events.upcoming}
-        description={translations[idioma].events.upcomingDescription}
-        events={eventosProximos}
+        <Route
+          path="/eventos/:slug"
+          element={<EventoDetalle idioma={idioma} />}
+        />
+      </Routes>
+
+      <Footer
         idioma={idioma}
+        onManageCookies={() => setCookieSettingsOpen(true)}
       />
-    )}
 
-      </main>
-
-    <Footer
-      idioma={idioma}
-      onManageCookies={() => setCookieSettingsOpen(true)}
-    />
-
-    <CookieConsent
-      idioma={idioma}
-      openSettings={cookieSettingsOpen}
-      onCloseSettings={() => setCookieSettingsOpen(false)}
-    />    </div>
+      <CookieConsent
+        idioma={idioma}
+        openSettings={cookieSettingsOpen}
+        onCloseSettings={() => setCookieSettingsOpen(false)}
+      />
+    </div>
   );
 }
 

@@ -1,4 +1,5 @@
 
+import { Link } from "react-router-dom";
 import "./EventCard.css";
 import { translations } from "../data/translations";
 
@@ -25,6 +26,7 @@ function EventCard({ event, idioma }) {
   const eventTranslations = t.eventData;
 
   const dateParts = event.date.split(" ");
+
   const translatedDate = [
     eventTranslations.dates[dateParts[0]] || dateParts[0],
     ...dateParts.slice(1),
@@ -32,25 +34,19 @@ function EventCard({ event, idioma }) {
 
   return (
     <article className="event-card">
-
-      {/* Afiche geométrico */}
       <div
         className={`event-card__artwork event-card__artwork--${event.artwork}`}
         aria-hidden="true"
       />
 
       <div className="event-card__content">
-
         <span className="event-card__category">
           {eventTranslations.categories[event.category] || event.category}
         </span>
 
-        <h3 className="event-card__title">
-          {event.title}
-        </h3>
+        <h3 className="event-card__title">{event.title}</h3>
 
         <div className="event-card__details">
-
           <div className="event-card__detail">
             <CalendarIcon />
             <span>{translatedDate}</span>
@@ -60,24 +56,21 @@ function EventCard({ event, idioma }) {
             <LocationIcon />
             <span>{event.location}</span>
           </div>
-
         </div>
 
         <div className="event-card__footer">
-
           <div className="event-card__price">
             <span>{t.events.from}</span>
             <strong>{event.price}</strong>
           </div>
 
-          <a
+          <Link
             className="event-card__button"
-            href={event.href || "#"}
+            to={`/eventos/${event.slug}`}
             aria-label={`${t.events.viewEvent}: ${event.title}`}
           >
             {t.events.viewEvent}
-          </a>
-
+          </Link>
         </div>
       </div>
     </article>
