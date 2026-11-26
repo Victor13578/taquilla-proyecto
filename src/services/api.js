@@ -1,4 +1,4 @@
-const API_URL = "https://yanethm-taquilla-api.fly.dev/api/v1";
+const API_URL = import.meta.env.VITE_API_URL;
 
 export async function apiGet(endpoint) {
   const response = await fetch(`${API_URL}${endpoint}`, {
