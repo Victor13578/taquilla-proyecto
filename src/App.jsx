@@ -1,4 +1,4 @@
-
+import Registro from "./pages/Registro";
 import { useEffect, useState } from "react";
 import { Routes, Route } from "react-router-dom";
 
@@ -219,6 +219,10 @@ function App() {
         <Route
   path="/login"
   element={<Login idioma={idioma} />}
+/>
+        <Route
+  path="/registro"
+  element={<Registro idioma={idioma} />}
 />
       </Routes>
 

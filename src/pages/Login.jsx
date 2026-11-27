@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { apiPost } from "../services/api";
 import "./Login.css";
 
@@ -13,6 +13,7 @@ function Login({ idioma }) {
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState("");
 
+  const navigate = useNavigate();
   const esIngles = idioma === "EN";
 
   const handleSubmit = async (event) => {
@@ -29,10 +30,25 @@ function Login({ idioma }) {
 
       console.log("Respuesta de login:", resultado);
 
-      // Revisaremos la estructura exacta de la respuesta
-      // para implementar correctamente el almacenamiento de sesión.
+      // Elegir dónde guardar la sesión
+      const almacenamiento = mantenerSesion
+        ? localStorage
+        : sessionStorage;
+
+      // Guardar token
+      almacenamiento.setItem("token", resultado.token);
+
+      // Guardar información del usuario
+      almacenamiento.setItem(
+        "usuario",
+        JSON.stringify(resultado.usuario)
+      );
+
+      // Redirigir a Inicio
+      navigate("/");
     } catch (err) {
       console.error("Error al iniciar sesión:", err);
+
       setError(
         err.message ||
           (esIngles
@@ -90,6 +106,7 @@ function Login({ idioma }) {
         {/* PANEL DERECHO */}
         <section className="login__form-container">
           <div className="login__form-content">
+
             <h2>
               {esIngles
                 ? "Sign in to your account"
@@ -121,7 +138,9 @@ function Login({ idioma }) {
                       : "Ingresa tu correo"
                   }
                   value={correo}
-                  onChange={(event) => setCorreo(event.target.value)}
+                  onChange={(event) =>
+                    setCorreo(event.target.value)
+                  }
                   required
                 />
               </div>
@@ -135,7 +154,11 @@ function Login({ idioma }) {
                 <div className="login__password-wrapper">
                   <input
                     id="login-contrasena"
-                    type={mostrarContrasena ? "text" : "password"}
+                    type={
+                      mostrarContrasena
+                        ? "text"
+                        : "password"
+                    }
                     placeholder={
                       esIngles
                         ? "Enter your password"
@@ -217,6 +240,7 @@ function Login({ idioma }) {
                     ? "Sign in"
                     : "Ingresar"}
               </button>
+
             </form>
 
             {/* REGISTRO */}
@@ -225,9 +249,12 @@ function Login({ idioma }) {
                 ? "Don't have an account?"
                 : "¿No tienes una cuenta?"}{" "}
               <Link to="/registro">
-                {esIngles ? "Create account" : "Crear cuenta"}
+                {esIngles
+                  ? "Create account"
+                  : "Crear cuenta"}
               </Link>
             </p>
+
           </div>
         </section>
       </div>

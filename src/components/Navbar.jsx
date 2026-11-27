@@ -1,6 +1,8 @@
+
 import { translations } from "../data/translations";
 import AccessibilityPanel from "./AccessibilityPanel";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import "./Navbar.css";
 
 const enlaces = [
@@ -31,11 +33,30 @@ function Navbar({
   onPreferenceChange,
   idioma,
   setIdioma,
-}) {  
-    const t = translations[idioma];
-    const [menuAbierto, setMenuAbierto] = useState(false);
-    const [accesibilidadAbierta, setAccesibilidadAbierta] = useState(false);
-    const [busquedaMovilAbierta, setBusquedaMovilAbierta] = useState(false);
+}) {
+  const t = translations[idioma];
+
+  const [menuAbierto, setMenuAbierto] = useState(false);
+  const [accesibilidadAbierta, setAccesibilidadAbierta] = useState(false);
+  const [busquedaMovilAbierta, setBusquedaMovilAbierta] = useState(false);
+
+  // Detectar sesión
+  const token =
+    localStorage.getItem("token") ||
+    sessionStorage.getItem("token");
+
+  const sesionIniciada = Boolean(token);
+
+  // Cerrar sesión
+  const cerrarSesion = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("usuario");
+
+    sessionStorage.removeItem("token");
+    sessionStorage.removeItem("usuario");
+
+    window.location.href = "/";
+  };
 
   return (
     <header className="navbar">
@@ -55,13 +76,13 @@ function Navbar({
         aria-label="Navegación principal"
       >
         {enlaces.map((enlace) => (
-        <a
+          <a
             key={enlace.key}
             href={enlace.href}
             onClick={() => setMenuAbierto(false)}
-        >
+          >
             {t.navbar[enlace.key]}
-        </a>
+          </a>
         ))}
       </nav>
 
@@ -73,7 +94,7 @@ function Navbar({
           <input
             type="search"
             placeholder={t.navbar.search}
-            />
+          />
         </label>
 
         {/* Accesibilidad */}
@@ -92,11 +113,11 @@ function Navbar({
 
           {accesibilidadAbierta && (
             <AccessibilityPanel
-                onClose={() => setAccesibilidadAbierta(false)}
-                preferences={preferences}
-                onPreferenceChange={onPreferenceChange}
+              onClose={() => setAccesibilidadAbierta(false)}
+              preferences={preferences}
+              onPreferenceChange={onPreferenceChange}
             />
-        )}
+          )}
         </div>
 
         {/* Selector de idioma */}
@@ -120,13 +141,32 @@ function Navbar({
           </button>
         </div>
 
-        <a className="navbar__login" href="#iniciar-sesion">
-            {t.navbar.login}
-        </a>
+        {/* Usuario autenticado */}
+        {sesionIniciada ? (
+          <>
+            <Link className="navbar__login" to="/mi-cuenta">
+              {idioma === "EN" ? "My account" : "Mi cuenta"}
+            </Link>
 
-        <a className="navbar__register" href="#crear-cuenta">
-            {t.navbar.register}
-        </a>
+            <button
+              className="navbar__register"
+              type="button"
+              onClick={cerrarSesion}
+            >
+              {idioma === "EN" ? "Sign out" : "Cerrar sesión"}
+            </button>
+          </>
+        ) : (
+          <>
+            <Link className="navbar__login" to="/login">
+              {t.navbar.login}
+            </Link>
+
+            <Link className="navbar__register" to="/registro">
+              {t.navbar.register}
+            </Link>
+          </>
+        )}
       </div>
 
       {/* Acciones móviles */}
@@ -139,7 +179,7 @@ function Navbar({
           onClick={() => {
             setBusquedaMovilAbierta(!busquedaMovilAbierta);
             setMenuAbierto(false);
-        }}
+          }}
         >
           <SearchIcon />
         </button>
@@ -152,7 +192,7 @@ function Navbar({
           onClick={() => {
             setMenuAbierto(!menuAbierto);
             setBusquedaMovilAbierta(false);
-        }}
+          }}
         >
           {menuAbierto ? "✕" : "☰"}
         </button>
