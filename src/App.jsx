@@ -1,3 +1,4 @@
+import RecuperarContrasena from "./pages/RecuperarContrasena";
 import Verificacion from "./pages/Verificacion";
 import Registro from "./pages/Registro";
 import { useEffect, useState } from "react";
@@ -228,6 +229,10 @@ function App() {
 <Route
   path="/verificar"
   element={<Verificacion idioma={idioma} />}
+/>
+<Route
+  path="/recuperar-contrasena"
+  element={<RecuperarContrasena idioma={idioma} />}
 />
       </Routes>
 

@@ -1,0 +1,162 @@
+
+.recuperar {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background: #f5f5f5;
+}
+
+.recuperar__container {
+  width: 100%;
+  max-width: 520px;
+  background: #fff;
+  border-radius: 8px;
+  padding: 40px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.05);
+}
+
+.recuperar__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #111;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.recuperar__logo-icon {
+  font-size: 20px;
+}
+
+.recuperar__content {
+  margin-top: 50px;
+}
+
+.recuperar__icon {
+  width: 60px;
+  height: 60px;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 26px;
+  margin-bottom: 24px;
+}
+
+.recuperar__content h1 {
+  font-size: 28px;
+  color: #111;
+  margin-bottom: 12px;
+}
+
+.recuperar__subtitle {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #777;
+}
+
+.recuperar__form {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.recuperar__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.recuperar__field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #222;
+}
+
+.recuperar__field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px 12px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 14px;
+  outline: none;
+}
+
+.recuperar__field input:focus {
+  border-color: #111;
+  box-shadow: 0 0 0 2px rgba(17, 17, 17, 0.08);
+}
+
+.recuperar__submit {
+  padding: 16px;
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.recuperar__submit:hover {
+  background: #333;
+}
+
+.recuperar__submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.recuperar__error {
+  padding: 12px;
+  border: 1px solid #f1c0c0;
+  border-radius: 5px;
+  background: #fff1f1;
+  color: #b42318;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.recuperar__success {
+  padding: 12px;
+  border: 1px solid #b7e4c7;
+  border-radius: 5px;
+  background: #effaf3;
+  color: #16703a;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.recuperar__footer {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 13px;
+}
+
+.recuperar__footer a {
+  color: #111;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .recuperar {
+    padding: 0;
+  }
+
+  .recuperar__container {
+    min-height: 100vh;
+    border-radius: 0;
+    padding: 28px 24px;
+    box-sizing: border-box;
+  }
+
+  .recuperar__content h1 {
+    font-size: 24px;
+  }
+}
