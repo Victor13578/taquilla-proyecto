@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { apiPost } from "../services/api";
 import "./RecuperarContrasena.css";
 
@@ -8,15 +8,13 @@ function RecuperarContrasena({ idioma }) {
   const [correo, setCorreo] = useState("");
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState("");
-  const [mensaje, setMensaje] = useState("");
 
+  const navigate = useNavigate();
   const esIngles = idioma === "EN";
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-
     setError("");
-    setMensaje("");
     setCargando(true);
 
     try {
@@ -26,14 +24,12 @@ function RecuperarContrasena({ idioma }) {
 
       console.log("Respuesta de recuperación:", resultado);
 
-      // Por ahora revisamos la respuesta de la API.
-      // Después conectaremos la pantalla para introducir el código.
-
-      setMensaje(
-        esIngles
-          ? "The recovery request was successful."
-          : "La solicitud de recuperación se realizó correctamente."
-      );
+      navigate("/nueva-clave", {
+        state: {
+          correo,
+          codigoDePrueba: resultado.codigoDePrueba,
+        },
+      });
     } catch (err) {
       console.error("Error de recuperación:", err);
 
@@ -51,21 +47,14 @@ function RecuperarContrasena({ idioma }) {
   return (
     <main className="recuperar">
       <section className="recuperar__container">
-
-        {/* LOGO */}
         <Link to="/" className="recuperar__logo">
           <span className="recuperar__logo-icon">▣</span>
           taquilla
         </Link>
 
         <div className="recuperar__content">
+          <div className="recuperar__icon">↻</div>
 
-          {/* ICONO */}
-          <div className="recuperar__icon">
-            ↻
-          </div>
-
-          {/* TITULO */}
           <h1>
             {esIngles
               ? "Forgot your password?"
@@ -78,7 +67,6 @@ function RecuperarContrasena({ idioma }) {
               : "Ingresa tu correo electrónico para comenzar a recuperar tu cuenta."}
           </p>
 
-          {/* FORMULARIO */}
           <form
             className="recuperar__form"
             onSubmit={handleSubmit}
@@ -107,21 +95,12 @@ function RecuperarContrasena({ idioma }) {
               />
             </div>
 
-            {/* ERROR */}
             {error && (
               <p className="recuperar__error" role="alert">
                 {error}
               </p>
             )}
 
-            {/* ÉXITO */}
-            {mensaje && (
-              <p className="recuperar__success" role="status">
-                {mensaje}
-              </p>
-            )}
-
-            {/* BOTÓN */}
             <button
               type="submit"
               className="recuperar__submit"
@@ -137,7 +116,6 @@ function RecuperarContrasena({ idioma }) {
             </button>
           </form>
 
-          {/* VOLVER */}
           <p className="recuperar__footer">
             <Link to="/login">
               {esIngles
@@ -145,7 +123,6 @@ function RecuperarContrasena({ idioma }) {
                 : "Volver a iniciar sesión"}
             </Link>
           </p>
-
         </div>
       </section>
     </main>

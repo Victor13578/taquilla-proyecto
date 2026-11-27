@@ -1,3 +1,4 @@
+import NuevaClave from "./pages/NuevaClave";
 import RecuperarContrasena from "./pages/RecuperarContrasena";
 import Verificacion from "./pages/Verificacion";
 import Registro from "./pages/Registro";
@@ -233,6 +234,10 @@ function App() {
 <Route
   path="/recuperar-contrasena"
   element={<RecuperarContrasena idioma={idioma} />}
+/>
+<Route
+  path="/nueva-clave"
+  element={<NuevaClave idioma={idioma} />}
 />
       </Routes>
 

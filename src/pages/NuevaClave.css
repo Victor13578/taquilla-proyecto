@@ -1,0 +1,219 @@
+
+.nueva-clave {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background: #f5f5f5;
+}
+
+.nueva-clave__container {
+  width: 100%;
+  max-width: 520px;
+  background: #fff;
+  border-radius: 8px;
+  padding: 40px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.05);
+}
+
+.nueva-clave__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #111;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.nueva-clave__content {
+  margin-top: 45px;
+}
+
+.nueva-clave__icon {
+  width: 60px;
+  height: 60px;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 26px;
+  margin-bottom: 24px;
+}
+
+.nueva-clave__content h1 {
+  font-size: 28px;
+  color: #111;
+  margin-bottom: 12px;
+}
+
+.nueva-clave__subtitle {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #777;
+}
+
+.nueva-clave__email {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #555;
+  word-break: break-word;
+}
+
+.nueva-clave__test-code {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nueva-clave__test-code span {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+.nueva-clave__test-code p {
+  font-size: 12px;
+  color: #777;
+}
+
+.nueva-clave__form {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.nueva-clave__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nueva-clave__field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #222;
+}
+
+.nueva-clave__field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 12px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 14px;
+  outline: none;
+}
+
+.nueva-clave__field input:focus {
+  border-color: #111;
+  box-shadow: 0 0 0 2px rgba(17, 17, 17, 0.08);
+}
+
+.nueva-clave__password-wrapper {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.nueva-clave__password-wrapper:focus-within {
+  border-color: #111;
+}
+
+.nueva-clave__password-wrapper input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  box-shadow: none;
+}
+
+.nueva-clave__password-wrapper button {
+  padding: 12px;
+  border: none;
+  background: transparent;
+  color: #777;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.nueva-clave__password-wrapper button:hover {
+  color: #111;
+}
+
+.nueva-clave__submit {
+  padding: 16px;
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.nueva-clave__submit:hover {
+  background: #333;
+}
+
+.nueva-clave__submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.nueva-clave__error {
+  padding: 12px;
+  border: 1px solid #f1c0c0;
+  border-radius: 5px;
+  background: #fff1f1;
+  color: #b42318;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.nueva-clave__success {
+  padding: 12px;
+  border: 1px solid #b7e4c7;
+  border-radius: 5px;
+  background: #effaf3;
+  color: #16703a;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.nueva-clave__footer {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 13px;
+}
+
+.nueva-clave__footer a {
+  color: #111;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .nueva-clave {
+    padding: 0;
+  }
+
+  .nueva-clave__container {
+    min-height: 100vh;
+    border-radius: 0;
+    padding: 28px 24px;
+    box-sizing: border-box;
+  }
+
+  .nueva-clave__content h1 {
+    font-size: 24px;
+  }
+}
