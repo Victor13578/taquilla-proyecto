@@ -11,6 +11,8 @@ function EventoDetalle({ idioma }) {
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
   const [localidadSeleccionada, setLocalidadSeleccionada] = useState(null);
+  const [cantidad, setCantidad] = useState(1);
+  const [funcionSeleccionada, setFuncionSeleccionada] = useState(null);
 
   useEffect(() => {
     async function cargarEvento() {
@@ -23,6 +25,8 @@ function EventoDetalle({ idioma }) {
 
         setEvento(eventoData);
         setLocalidadSeleccionada(null);
+        setCantidad(1);
+        setFuncionSeleccionada(null);
       } catch (err) {
         console.error("Error al cargar el evento:", err);
         setError("No fue posible cargar la información del evento.");
@@ -46,7 +50,9 @@ function EventoDetalle({ idioma }) {
     return (
       <main className="evento-detalle__estado">
         <p>{error || "Evento no encontrado."}</p>
-        <Link to="/">{idioma === "EN" ? "Back to home" : "Volver al inicio"}</Link>
+        <Link to="/">
+          {idioma === "EN" ? "Back to home" : "Volver al inicio"}
+        </Link>
       </main>
     );
   }
@@ -67,6 +73,7 @@ function EventoDetalle({ idioma }) {
     evento.descripcion || "No hay descripción disponible para este evento.";
 
   const localidades = evento.localidades || [];
+  const funciones = evento.funciones || [];
 
   const localidadActual = localidades.find(
     (localidad) => localidad.id === localidadSeleccionada
@@ -76,6 +83,10 @@ function EventoDetalle({ idioma }) {
     ? localidadActual.precio
     : evento.precioDesde;
 
+  const subtotal = localidadActual
+    ? precioActual * cantidad
+    : precioActual;
+
   const precioFormateado =
     precioActual != null
       ? new Intl.NumberFormat("es-CO", {
@@ -83,6 +94,15 @@ function EventoDetalle({ idioma }) {
           currency: "COP",
           maximumFractionDigits: 0,
         }).format(precioActual)
+      : "Precio por confirmar";
+
+  const subtotalFormateado =
+    subtotal != null
+      ? new Intl.NumberFormat("es-CO", {
+          style: "currency",
+          currency: "COP",
+          maximumFractionDigits: 0,
+        }).format(subtotal)
       : "Precio por confirmar";
 
   return (
@@ -119,10 +139,13 @@ function EventoDetalle({ idioma }) {
                   <span className="evento-detalle__label">
                     {idioma === "EN" ? "Location" : "Lugar"}
                   </span>
+
                   <p>{recinto}</p>
+
                   {evento.recinto?.direccion && (
                     <p>{evento.recinto.direccion}</p>
                   )}
+
                   {evento.recinto?.ciudad && (
                     <p>{evento.recinto.ciudad}</p>
                   )}
@@ -141,6 +164,63 @@ function EventoDetalle({ idioma }) {
 
               <h2>{precioFormateado}</h2>
 
+              {localidadActual && (
+                <div className="evento-detalle__quantity">
+                  <span className="evento-detalle__label">
+                    {idioma === "EN" ? "Quantity" : "Cantidad"}
+                  </span>
+
+                  <div className="evento-detalle__quantity-controls">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setCantidad((prev) => Math.max(1, prev - 1))
+                      }
+                      disabled={cantidad <= 1}
+                      aria-label={
+                        idioma === "EN"
+                          ? "Decrease quantity"
+                          : "Disminuir cantidad"
+                      }
+                    >
+                      −
+                    </button>
+
+                    <span aria-live="polite">{cantidad}</span>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setCantidad((prev) =>
+                          Math.min(localidadActual.disponibles, prev + 1)
+                        )
+                      }
+                      disabled={cantidad >= localidadActual.disponibles}
+                      aria-label={
+                        idioma === "EN"
+                          ? "Increase quantity"
+                          : "Aumentar cantidad"
+                      }
+                    >
+                      +
+                    </button>
+                  </div>
+
+                  <p className="evento-detalle__quantity-note">
+                    {idioma === "EN"
+                      ? `Maximum ${localidadActual.disponibles} tickets`
+                      : `Máximo ${localidadActual.disponibles} entradas`}
+                  </p>
+                </div>
+              )}
+
+              {localidadActual && (
+                <div className="evento-detalle__subtotal">
+                  <span>{idioma === "EN" ? "Subtotal" : "Subtotal"}</span>
+                  <strong>{subtotalFormateado}</strong>
+                </div>
+              )}
+
               <button
                 className="evento-detalle__button"
                 type="button"
@@ -157,6 +237,73 @@ function EventoDetalle({ idioma }) {
             </aside>
           </div>
 
+          
+{funciones.length > 0 && (
+  <section className="evento-detalle__funciones">
+    <h2>
+      {idioma === "EN" ? "Choose a date and time" : "Elige tu función"}
+    </h2>
+
+    <p className="evento-detalle__funciones-description">
+      {idioma === "EN"
+        ? "Select the date and time you want to attend."
+        : "Selecciona la fecha y horario al que deseas asistir."}
+    </p>
+
+    <div className="evento-detalle__funciones-list">
+      {funciones.map((funcion) => {
+        const seleccionada = funcionSeleccionada === funcion.id;
+        const agotada = funcion.agotada || funcion.disponibles <= 0;
+
+        const fechaFuncion = new Date(funcion.fecha).toLocaleString("es-CO", {
+          dateStyle: "long",
+          timeStyle: "short",
+          timeZone: "America/Bogota",
+        });
+
+        return (
+          <button
+            key={funcion.id}
+            type="button"
+            className={`evento-detalle__funcion ${
+              seleccionada
+                ? "evento-detalle__funcion--selected"
+                : ""
+            }`}
+            disabled={agotada}
+            onClick={() => {
+              if (!agotada) {
+                setFuncionSeleccionada(funcion.id);
+                setLocalidadSeleccionada(null);
+                setCantidad(1);
+              }
+            }}
+            aria-pressed={seleccionada}
+          >
+            <strong>{fechaFuncion}</strong>
+
+            <span>
+              {agotada
+                ? idioma === "EN"
+                  ? "Sold out"
+                  : "Agotada"
+                : idioma === "EN"
+                  ? `${funcion.disponibles} tickets available`
+                  : `${funcion.disponibles} entradas disponibles`}
+            </span>
+
+            {seleccionada && (
+              <span className="evento-detalle__funcion-selected-label">
+                {idioma === "EN" ? "Selected" : "Seleccionada"}
+              </span>
+            )}
+          </button>
+        );
+      })}
+    </div>
+  </section>
+)}          
+
           {localidades.length > 0 && (
             <section className="evento-detalle__localidades">
               <h2>
@@ -164,6 +311,13 @@ function EventoDetalle({ idioma }) {
               </h2>
 
               <p className="evento-detalle__localidades-description">
+                {funciones.length > 0 && !funcionSeleccionada && (
+  <p className="evento-detalle__selection-warning">
+    {idioma === "EN"
+      ? "Please select a date and time first."
+      : "Primero debes seleccionar una función para elegir tu localidad."}
+  </p>
+)}
                 {idioma === "EN"
                   ? "Select the ticket type that suits you."
                   : "Selecciona el tipo de entrada que prefieras."}
@@ -192,10 +346,14 @@ function EventoDetalle({ idioma }) {
                           ? "evento-detalle__localidad--selected"
                           : ""
                       }`}
-                      onClick={() =>
-                        !agotada && setLocalidadSeleccionada(localidad.id)
-                      }
-                      disabled={agotada}
+                      onClick={() => {
+                    if (!agotada && (funciones.length === 0 || funcionSeleccionada)) {
+                    setLocalidadSeleccionada(localidad.id);
+                    setCantidad(1);
+                    }
+                    }}
+                    disabled={agotada || (funciones.length > 0 && !funcionSeleccionada)}
+
                       aria-pressed={seleccionada}
                     >
                       <div className="evento-detalle__localidad-top">
@@ -203,7 +361,9 @@ function EventoDetalle({ idioma }) {
 
                         {seleccionada && (
                           <span className="evento-detalle__selected-label">
-                            {idioma === "EN" ? "Selected" : "Seleccionada"}
+                            {idioma === "EN"
+                              ? "Selected"
+                              : "Seleccionada"}
                           </span>
                         )}
                       </div>
