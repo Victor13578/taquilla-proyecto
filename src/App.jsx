@@ -16,6 +16,7 @@ import CookieConsent from "./components/CookieConsent";
 
 import Explorar from "./pages/Explorar";
 import EventoDetalle from "./pages/EventoDetalle";
+import Login from "./pages/Login";
 
 const preferenciasIniciales = {
   fontSize: "normal",
@@ -215,6 +216,10 @@ function App() {
           path="/eventos/:slug"
           element={<EventoDetalle idioma={idioma} />}
         />
+        <Route
+  path="/login"
+  element={<Login idioma={idioma} />}
+/>
       </Routes>
 
       <Footer
