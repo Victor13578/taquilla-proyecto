@@ -1,3 +1,4 @@
+import Verificacion from "./pages/Verificacion";
 import Registro from "./pages/Registro";
 import { useEffect, useState } from "react";
 import { Routes, Route } from "react-router-dom";
@@ -223,6 +224,10 @@ function App() {
         <Route
   path="/registro"
   element={<Registro idioma={idioma} />}
+/>
+<Route
+  path="/verificar"
+  element={<Verificacion idioma={idioma} />}
 />
       </Routes>
 

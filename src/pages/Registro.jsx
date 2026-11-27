@@ -1,20 +1,23 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { apiPost } from "../services/api";
 import "./Registro.css";
 
 function Registro({ idioma }) {
+  const navigate = useNavigate();
+
   const [nombre, setNombre] = useState("");
   const [correo, setCorreo] = useState("");
   const [clave, setClave] = useState("");
   const [confirmarClave, setConfirmarClave] = useState("");
-  const [aceptaTerminos, setAceptaTerminos] = useState(false);
+  const [aceptarTerminos, setAceptarTerminos] = useState(false);
 
   const [mostrarClave, setMostrarClave] = useState(false);
+  const [mostrarConfirmacion, setMostrarConfirmacion] = useState(false);
+
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState("");
-  const [mensaje, setMensaje] = useState("");
 
   const esIngles = idioma === "EN";
 
@@ -22,8 +25,8 @@ function Registro({ idioma }) {
     event.preventDefault();
 
     setError("");
-    setMensaje("");
 
+    // Validar que las contraseñas coincidan
     if (clave !== confirmarClave) {
       setError(
         esIngles
@@ -33,16 +36,18 @@ function Registro({ idioma }) {
       return;
     }
 
+    // Validar longitud de contraseña
     if (clave.length < 8) {
       setError(
         esIngles
-          ? "Password must contain at least 8 characters."
+          ? "The password must contain at least 8 characters."
           : "La contraseña debe tener al menos 8 caracteres."
       );
       return;
     }
 
-    if (!aceptaTerminos) {
+    // Validar términos
+    if (!aceptarTerminos) {
       setError(
         esIngles
           ? "You must accept the terms and conditions."
@@ -54,6 +59,7 @@ function Registro({ idioma }) {
     setCargando(true);
 
     try {
+      // Enviar registro a la API
       const resultado = await apiPost("/usuarios", {
         nombre,
         correo,
@@ -62,14 +68,16 @@ function Registro({ idioma }) {
 
       console.log("Respuesta de registro:", resultado);
 
-      setMensaje(
-        esIngles
-          ? "Account created successfully. Check the console to review the API response."
-          : "Cuenta creada correctamente. Revisa la consola para consultar la respuesta de la API."
-      );
-
+      // Redirigir a la verificación
+      navigate("/verificar", {
+        state: {
+          correo,
+          codigoDePrueba:
+            resultado.verificacion?.codigoDePrueba,
+        },
+      });
     } catch (err) {
-      console.error("Error al registrarse:", err);
+      console.error("Error al registrar:", err);
 
       setError(
         err.message ||
@@ -96,30 +104,36 @@ function Registro({ idioma }) {
           <div className="registro__brand-content">
             <h1>
               {esIngles
-                ? "Make every experience count."
-                : "Haz que cada experiencia cuente."}
+                ? "Your next night starts here."
+                : "Tu próxima noche empieza aquí."}
             </h1>
 
             <ul className="registro__features">
               <li>
-                <span className="registro__feature-icon">✓</span>
+                <span className="registro__feature-icon">
+                  ✓
+                </span>
                 {esIngles
-                  ? "Discover events you'll love."
-                  : "Descubre eventos que te encantarán."}
+                  ? "Discover concerts, shows and sports."
+                  : "Descubre conciertos, shows y deportes."}
               </li>
 
               <li>
-                <span className="registro__feature-icon">✓</span>
+                <span className="registro__feature-icon">
+                  ✓
+                </span>
                 {esIngles
-                  ? "Save time finding your next plan."
-                  : "Encuentra fácilmente tu próximo plan."}
+                  ? "Filter by category, date and city."
+                  : "Filtra por categoría, fecha y ciudad."}
               </li>
 
               <li>
-                <span className="registro__feature-icon">✓</span>
+                <span className="registro__feature-icon">
+                  ✓
+                </span>
                 {esIngles
-                  ? "Be part of unforgettable moments."
-                  : "Forma parte de momentos inolvidables."}
+                  ? "Find your next unforgettable experience."
+                  : "Encuentra tu próxima experiencia."}
               </li>
             </ul>
           </div>
@@ -131,7 +145,7 @@ function Registro({ idioma }) {
 
             <h2>
               {esIngles
-                ? "Create your account"
+                ? "Create account"
                 : "Crear cuenta"}
             </h2>
 
@@ -166,8 +180,7 @@ function Registro({ idioma }) {
                   onChange={(event) =>
                     setNombre(event.target.value)
                   }
-                  minLength={2}
-                  maxLength={80}
+                  autoComplete="name"
                   required
                 />
               </div>
@@ -192,6 +205,7 @@ function Registro({ idioma }) {
                   onChange={(event) =>
                     setCorreo(event.target.value)
                   }
+                  autoComplete="email"
                   required
                 />
               </div>
@@ -217,8 +231,7 @@ function Registro({ idioma }) {
                     onChange={(event) =>
                       setClave(event.target.value)
                     }
-                    minLength={8}
-                    maxLength={72}
+                    autoComplete="new-password"
                     required
                   />
 
@@ -248,29 +261,52 @@ function Registro({ idioma }) {
                     : "Confirmar contraseña"}
                 </label>
 
-                <input
-                  id="registro-confirmar"
-                  type={mostrarClave ? "text" : "password"}
-                  placeholder={
-                    esIngles
-                      ? "Repeat your password"
-                      : "Repite tu contraseña"
-                  }
-                  value={confirmarClave}
-                  onChange={(event) =>
-                    setConfirmarClave(event.target.value)
-                  }
-                  required
-                />
+                <div className="registro__password-wrapper">
+                  <input
+                    id="registro-confirmar"
+                    type={
+                      mostrarConfirmacion
+                        ? "text"
+                        : "password"
+                    }
+                    placeholder={
+                      esIngles
+                        ? "Confirm your password"
+                        : "Confirma tu contraseña"
+                    }
+                    value={confirmarClave}
+                    onChange={(event) =>
+                      setConfirmarClave(event.target.value)
+                    }
+                    autoComplete="new-password"
+                    required
+                  />
+
+                  <button
+                    type="button"
+                    className="registro__password-toggle"
+                    onClick={() =>
+                      setMostrarConfirmacion((prev) => !prev)
+                    }
+                  >
+                    {mostrarConfirmacion
+                      ? esIngles
+                        ? "Hide"
+                        : "Ocultar"
+                      : esIngles
+                        ? "Show"
+                        : "Mostrar"}
+                  </button>
+                </div>
               </div>
 
               {/* TÉRMINOS */}
               <label className="registro__terms">
                 <input
                   type="checkbox"
-                  checked={aceptaTerminos}
+                  checked={aceptarTerminos}
                   onChange={(event) =>
-                    setAceptaTerminos(event.target.checked)
+                    setAceptarTerminos(event.target.checked)
                   }
                 />
 
@@ -288,16 +324,6 @@ function Registro({ idioma }) {
                 </p>
               )}
 
-              {/* MENSAJE DE ÉXITO */}
-              {mensaje && (
-                <p
-                  className="registro__success"
-                  role="status"
-                >
-                  {mensaje}
-                </p>
-              )}
-
               {/* BOTÓN */}
               <button
                 type="submit"
@@ -312,7 +338,6 @@ function Registro({ idioma }) {
                     ? "Create account"
                     : "Crear cuenta"}
               </button>
-
             </form>
 
             {/* LOGIN */}
