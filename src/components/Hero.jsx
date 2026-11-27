@@ -1,6 +1,7 @@
-
 import "./Hero.css";
 import { translations } from "../data/translations";
+import { Link } from "react-router-dom";
+
 
 function Hero({ idioma }) {
   const t = translations[idioma].hero;
@@ -125,9 +126,9 @@ function Hero({ idioma }) {
                 <strong>$140.000</strong>
               </div>
 
-              <a href="#festival-niebla">
+              <Link to="/eventos/noche-de-salsa-brava">
                 {t.viewEvent}
-              </a>
+              </Link>
             </div>
 
           </div>

@@ -139,3 +139,87 @@
     padding: 24px;
   }
 }
+
+
+/* Selector de localidades */
+
+.evento-detalle__localidades {
+  padding: 0 40px 40px;
+}
+
+.evento-detalle__localidades h2 {
+  font-size: 1.6rem;
+  margin-bottom: 12px;
+}
+
+.evento-detalle__localidades-description {
+  opacity: 0.7;
+  margin-bottom: 24px;
+}
+
+.evento-detalle__localidades-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.evento-detalle__localidad {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 12px;
+  padding: 24px;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 14px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+
+.evento-detalle__localidad:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.evento-detalle__localidad--selected {
+  border: 2px solid #438f87;
+  background: rgba(67, 143, 135, 0.08);
+}
+
+.evento-detalle__localidad:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.evento-detalle__localidad-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 8px;
+}
+
+.evento-detalle__selected-label {
+  font-size: 0.75rem;
+  color: #438f87;
+}
+
+.evento-detalle__localidad-price {
+  font-size: 1.3rem;
+}
+
+.evento-detalle__localidad-availability {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+  .evento-detalle__localidades {
+    padding: 0 24px 24px;
+  }
+
+  .evento-detalle__localidades-list {
+    grid-template-columns: 1fr;
+  }
+}
